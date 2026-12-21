@@ -3,592 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MRG Bat Repair Workshop | Cricket Bat Repair & Sunday Tracker</title>
+  <title>MRG Bat Repair Workshop | Pro Cricket Bat Care</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body {
-      background: linear-gradient(180deg, #f8f5ee 0%, #efe9dc 60%, #e5decb 100%);
-      color: #1c1917;
-      line-height: 1.6;
-      padding-bottom: 95px;
+    :root {
+      --bg-dark: #0b0d0c;
+      --surface: rgba(18, 22, 20, 0.86);
+      --surface-light: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #eab308;
+      --gold-soft: #fde047;
+      --green: #16a34a;
+      --green-dark: #14532d;
+      --text: #f5f5f4;
+      --muted: #d6d3d1;
     }
 
-    /* Header */
-    header {
-      background: linear-gradient(135deg, #14532d 0%, #291d12 100%);
-      color: #ffffff;
-      padding: 44px 20px;
-      text-align: center;
-      border-bottom: 4px solid #eab308;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(20, 83, 45, 0.45), rgba(11, 13, 12, 0.85) 55%),
+        linear-gradient(180deg, rgba(10, 12, 11, 0.72) 0%, rgba(10, 12, 11, 0.84) 100%),
+        url("./Cricket%20Bat%20Repair%20Workshop.png") center / cover fixed no-repeat;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 96px;
     }
-    .tag-pill {
-      display: inline-block;
-      background: rgba(234, 179, 8, 0.2);
-      color: #fef08a;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      padding: 5px 14px;
-      border-radius: 50px;
-      font-size: 0.82rem;
-      font-weight: bold;
-      margin-bottom: 12px;
+
+    /* Sticky Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(11, 13, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 2.05rem; margin-bottom: 10px; }
-    header p { color: #ecfdf5; max-width: 680px; margin: 0 auto 22px; font-size: 0.98rem; }
-    .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      background: #16a34a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 9px;
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      color: var(--gold-soft);
       text-decoration: none;
-      font-weight: bold;
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--gold-soft); }
+
+    /* Hero */
+    header {
+      max-width: 1100px;
+      margin: 34px auto 0;
+      padding: 0 20px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.88), rgba(28, 20, 13, 0.9));
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 20px;
+      padding: 46px 26px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); margin-bottom: 12px; color: #fff; }
+    .hero p { max-width: 720px; margin: 0 auto 24px; color: #ecfdf5; font-size: 1rem; }
+
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
       border: none;
       cursor: pointer;
-      font-size: 0.92rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      color: #fff;
+      background: var(--green);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-call { background: #1d4ed8; }
-    .btn-map { background: #d97706; }
-    .btn-danger { background: #dc2626; padding: 7px 12px; font-size: 0.82rem; }
-    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
-    .btn:hover { opacity: 0.92; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-blue { background: #1d4ed8; }
+    .btn-gold { background: #d97706; }
+    .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold-soft); }
 
-    .container { max-width: 980px; margin: 30px auto; padding: 0 20px; }
-    .section-title {
-      margin-bottom: 16px;
-      color: #1c1917;
-      font-size: 1.3rem;
-      border-bottom: 2px solid #d6d3d1;
-      padding-bottom: 8px;
+    /* Stats Strip */
+    .stats {
+      max-width: 1100px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-card strong { display: block; font-size: 1.25rem; color: var(--gold-soft); }
+    .stat-card span { font-size: 0.86rem; color: var(--muted); }
+
+    /* Sections */
+    main { max-width: 1100px; margin: 42px auto 0; padding: 0 20px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .section-head h2 { font-size: 1.45rem; color: #fff; }
+    .section-head p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Filter Pills */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
     }
 
-    /* Services & Sales Menu Grid */
+    /* Services Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 15px;
-      margin-bottom: 34px;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
     }
     .card {
-      background: #ffffff;
-      border: 1px solid #e7e5e4;
-      border-top: 4px solid #15803d;
-      padding: 18px;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--green);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     }
-    .card.sale-card { border-top-color: #d97706; }
-    .icon-badge { font-size: 1.45rem; margin-bottom: 6px; display: block; }
-    .card h3 { margin-bottom: 6px; color: #1c1917; font-size: 1.06rem; }
-    .card p { color: #57534e; font-size: 0.9rem; margin-bottom: 10px; }
-    .price {
-      font-weight: bold;
-      color: #15803d;
-      background: #f0fdf4;
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 0.94rem;
-      border: 1px solid #bbf7d0;
-    }
-    .sale-card .price {
-      color: #b45309;
-      background: #fffbeb;
-      border-color: #fde68a;
-    }
-
-    /* Sunday Customer & Bat Entry Box */
-    .sunday-box {
-      background: #ffffff;
-      border: 2px solid #15803d;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    }
-    .sunday-box h3 { color: #14532d; margin-bottom: 6px; }
-    .sunday-box p { color: #57534e; font-size: 0.9rem; margin-bottom: 14px; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .form-grid input, .form-grid select {
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      background: #ffffff;
-      width: 100%;
-    }
-    .toolbar-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      align-items: center;
-    }
-    .filter-bar input {
-      flex: 1;
-      min-width: 200px;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    /* Sunday Entries List */
-    .entries-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-    .entry-card {
-      background: #ffffff;
-      border: 1px solid #e7e5e4;
-      border-left: 5px solid #d97706;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-    }
-    .entry-card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      display: block;
-      background: #f5f5f4;
-    }
-    .entry-body { padding: 14px; }
-    .entry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
-    }
-    .bat-tag {
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: bold;
-      font-size: 0.8rem;
-      padding: 3px 9px;
-      border-radius: 20px;
-    }
+    .card.sale { border-top-color: var(--gold); }
+    .card .icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+    .card h3 { font-size: 1.08rem; color: #fff; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
     .price-tag {
-      background: #dcfce7;
-      color: #166534;
-      font-weight: bold;
-      font-size: 0.88rem;
-      padding: 3px 9px;
+      align-self: flex-start;
+      background: rgba(22, 163, 74, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 4px 11px;
       border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
-    .entry-body p { font-size: 0.9rem; color: #292524; margin-bottom: 5px; }
-    .entry-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
+    .card.sale .price-tag {
+      background: rgba(234, 179, 8, 0.16);
+      color: var(--gold-soft);
+      border-color: rgba(253, 224, 71, 0.35);
     }
 
-    /* Locations Grid */
-    .loc-grid {
+    /* Process & Locations */
+    .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
-      margin-bottom: 30px;
+      margin-bottom: 42px;
     }
-    .loc-card {
-      background: #ffffff;
-      border: 1px solid #e7e5e4;
-      border-top: 4px solid #15803d;
-      padding: 20px;
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .panel h3 { color: var(--gold-soft); margin-bottom: 10px; font-size: 1.15rem; }
+    .panel p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+    .step-list { list-style: none; display: grid; gap: 10px; }
+    .step-list li {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+      padding: 14px 18px;
+      margin-bottom: 10px;
     }
-    .loc-card.sunday { border-top-color: #d97706; background: #fffdf9; }
-    .badge {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.75rem;
-      font-weight: bold;
-      padding: 3px 9px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-    .badge.sunday-badge { background: #fef3c7; color: #92400e; }
-    .loc-card h3 { margin-bottom: 8px; color: #1c1917; }
-    .loc-card p { color: #57534e; font-size: 0.92rem; margin-bottom: 8px; }
+    summary { cursor: pointer; font-weight: 700; color: #fff; }
+    details p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
 
     footer {
+      max-width: 1100px;
+      margin: 44px auto 0;
+      padding: 22px 20px;
       text-align: center;
-      padding: 24px;
-      color: #57534e;
+      color: var(--muted);
       font-size: 0.9rem;
-      border-top: 1px solid #d6d3d1;
+      border-top: 1px solid var(--border);
     }
 
-    /* AI Chat Widget */
-    .chat-toggle {
+    /* AI Assistant */
+    .ai-fab {
       position: fixed;
+      right: 20px;
       bottom: 20px;
-      right: 20px;
-      background: #14532d;
-      color: #ffffff;
-      border: 2px solid #eab308;
-      padding: 13px 20px;
-      border-radius: 50px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
       z-index: 1000;
-      font-size: 0.94rem;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
-    .chat-box {
+    .ai-drawer {
       position: fixed;
-      bottom: 80px;
       right: 20px;
-      width: 345px;
+      bottom: 82px;
+      width: 360px;
       max-width: calc(100vw - 40px);
-      background: #ffffff;
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+      background: #121614;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      border-radius: 16px;
+      overflow: hidden;
       display: none;
       flex-direction: column;
-      overflow: hidden;
       z-index: 1000;
-      border: 1px solid #d6d3d1;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
     }
-    .chat-header {
-      background: #14532d;
-      color: #ffffff;
+    .ai-head {
+      background: linear-gradient(135deg, var(--green-dark), #261b12);
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: bold;
     }
-    .chat-header span { font-size: 0.78rem; color: #fef08a; display: block; font-weight: normal; }
-    .close-btn { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
-    .chat-messages {
-      height: 260px;
+    .ai-head strong { color: #fff; display: block; font-size: 0.98rem; }
+    .ai-head span { color: var(--gold-soft); font-size: 0.78rem; }
+    .ai-close { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+    .ai-body {
+      height: 290px;
       overflow-y: auto;
       padding: 14px;
-      background: #fafaf9;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
-    .msg { padding: 10px 13px; border-radius: 12px; max-width: 85%; line-height: 1.45; }
-    .bot-msg { background: #e7e5e4; color: #1c1917; align-self: flex-start; border-bottom-left-radius: 2px; }
-    .user-msg { background: #16a34a; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 2px; }
-    .quick-chips {
+    .bubble { padding: 10px 13px; border-radius: 12px; max-width: 86%; line-height: 1.45; }
+    .bubble.bot { background: #1e2622; color: #f5f5f4; align-self: flex-start; border-bottom-left-radius: 3px; }
+    .bubble.user { background: var(--green); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+    .ai-chips {
       display: flex;
       gap: 6px;
       padding: 8px 10px;
       overflow-x: auto;
-      background: #ffffff;
-      border-top: 1px solid #e7e5e4;
+      background: #0e1210;
+      border-top: 1px solid var(--border);
     }
-    .chip {
-      background: #f5f5f4;
-      border: 1px solid #d6d3d1;
+    .ai-chip {
+      background: #1b221e;
+      color: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.3);
       padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.77rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
       white-space: nowrap;
       cursor: pointer;
     }
-    .chip:hover { background: #e7e5e4; }
-    .chat-input-area { display: flex; border-top: 1px solid #e7e5e4; background: #ffffff; }
-    .chat-input-area input { flex: 1; border: none; padding: 12px; outline: none; font-size: 0.92rem; }
-    .chat-input-area button { background: #16a34a; color: #ffffff; border: none; padding: 0 16px; font-weight: bold; cursor: pointer; }
+    .ai-input { display: flex; border-top: 1px solid var(--border); background: #0b0d0c; }
+    .ai-input input { flex: 1; background: transparent; border: none; color: #fff; padding: 12px; outline: none; font-size: 0.9rem; }
+    .ai-input button { background: var(--gold); color: #111; border: none; font-weight: 800; padding: 0 16px; cursor: pointer; }
   </style>
 </head>
 <body>
 
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#">MRG BAT REPAIR</a>
+      <div class="nav-links">
+        <a href="#services">Services & Sale</a>
+        <a href="#process">Process</a>
+        <a href="#locations">Sunday Pickup</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
   <header>
-    <div class="tag-pill">🏏 CRICKET BAT REPAIR, HANDLE & STICKER WORKSHOP</div>
-    <h1>MRG Bat Repair Workshop</h1>
-    <p>Bat Repair, Full Refurbishment, Handle Sale aur Sticker Sale ka complete workshop — plus har Sunday <strong>Ara Junction</strong> aur <strong>Patna Junction</strong> par bat receive aur deliver ki suvidha.</p>
-    <div class="btn-group">
-      <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20apna%20cricket%20bat%20repair%20karwana%20hai." target="_blank">
-        WhatsApp par Photo Bhejein
-      </a>
-      <a class="btn btn-call" href="tel:+917707036249">
-        Call Karein: 7707036249
-      </a>
+    <div class="hero">
+      <div class="pill">🏏 PRO CRICKET BAT WORKSHOP • HANDLE & STICKER STORE</div>
+      <h1>MRG Bat Repair Workshop</h1>
+      <p>
+        Precision bat knocking, oiling, taping, binding, handle replacement aur full/half refurbishment —
+        saath mein <strong>Handle Sale</strong>, <strong>Sticker Sale</strong> aur har Sunday <strong>Ara</strong> &amp; <strong>Patna Junction</strong> pickup/delivery.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20apne%20cricket%20bat%20ki%20repair%20%2F%20handle%20%2F%20sticker%20ki%20jankari%20chahiye." target="_blank">
+          WhatsApp Photo Quote
+        </a>
+        <a class="btn btn-blue" href="tel:+917707036249">Call: 7707036249</a>
+        <button class="btn btn-outline" onclick="openAI()">Ask AI Bat Expert</button>
+      </div>
     </div>
   </header>
 
-  <div class="container">
-    <h2 class="section-title">🏏 Complete Menu: Repair Services & Handle / Sticker Sale</h2>
-    <div class="grid">
-      <div class="card">
+  <section class="stats">
+    <div class="stat-card"><strong>10+ Services</strong><span>Knock, Oil, Tape, Bind &amp; Refurb</span></div>
+    <div class="stat-card"><strong>Handle &amp; Sticker</strong><span>Single &amp; Workshop Sale Available</span></div>
+    <div class="stat-card"><strong>Every Sunday</strong><span>Ara Junction &amp; Patna Junction</span></div>
+    <div class="stat-card"><strong>7707036249</strong><span>Direct Call &amp; WhatsApp Support</span></div>
+  </section>
+
+  <main>
+    <section id="services">
+      <div class="section-head">
         <div>
-          <span class="icon-badge">🧵</span>
-          <h3>Thread Binding</h3>
-          <p>Handle ya blade ko mazboot pakad dene ke liye strong thread binding.</p>
+          <h2>Services, Refurbishment &amp; Store</h2>
+          <p>Apni zaroorat ke hisab se category filter karein</p>
         </div>
-        <div class="price">1 Band: ₹50 | 2 Band: ₹100</div>
       </div>
 
-      <div class="card sale-card">
-        <div>
-          <span class="icon-badge">🪵</span>
-          <h3>Handle Sale</h3>
-          <p>Mazboot cane cricket bat handles — repair aur bulk/single sale ke liye uplabdh.</p>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+        <button class="filter-btn" onclick="filterCards('repair', this)">Repair &amp; Care</button>
+        <button class="filter-btn" onclick="filterCards('refurb', this)">Refurbishment</button>
+        <button class="filter-btn" onclick="filterCards('sale', this)">Handle &amp; Sticker Sale</button>
+      </div>
+
+      <div class="grid" id="serviceGrid">
+        <div class="card" data-cat="repair">
+          <div><span class="icon">🏏</span><h3>Knocking</h3><p>Sweet spot aur edges ko match-ready banane ke liye balanced mallet knocking.</p></div>
+          <span class="price-tag">Pro Finish</span>
         </div>
-        <div class="price">Contact for Rate</div>
-      </div>
 
-      <div class="card sale-card">
-        <div>
-          <span class="icon-badge">🏷️</span>
-          <h3>Sticker Sale</h3>
-          <p>Naye aur sporty bat stickers (MRF, SG, SS, Wonder aur custom look ke liye).</p>
+        <div class="card" data-cat="repair">
+          <div><span class="icon">🛢️</span><h3>Oiling</h3><p>Willow ko dry hone aur crack se bachane ke liye proper linseed/bat oiling.</p></div>
+          <span class="price-tag">Moisture Care</span>
         </div>
-        <div class="price">₹450 – ₹600</div>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="icon-badge">🔨</span>
-          <h3>Bat Handle Replacement</h3>
-          <p>Toote ya dheele handle ki jagah naya mazboot handle fitting.</p>
+        <div class="card" data-cat="repair">
+          <div><span class="icon">🩹</span><h3>Taping (Tepining)</h3><p>Face, edges aur bottom protection ke liye clean protective taping.</p></div>
+          <span class="price-tag">Edge Guard</span>
         </div>
-        <div class="price">₹850 – ₹950</div>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="icon-badge">✨</span>
-          <h3>Full Bat Refurbishment</h3>
-          <p>Crack repair, cleaning/sanding, oiling, naya sticker aur grip ke saath full makeover.</p>
+        <div class="card" data-cat="repair">
+          <div><span class="icon">🧵</span><h3>Binding / Bending</h3><p>Handle joint aur split area ko mazboot pakad dene ke liye heavy binding.</p></div>
+          <span class="price-tag">₹50 – ₹100</span>
         </div>
-        <div class="price">₹1,200 – ₹1,800*</div>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="icon-badge">🛠️</span>
-          <h3>Crack & Edge Repair</h3>
-          <p>Blade crack, toe damage aur edge split ki mazboot repairing.</p>
+        <div class="card" data-cat="repair">
+          <div><span class="icon">🔨</span><h3>Handle Replacement</h3><p>Toote, cracked ya loose handle ko naye cane handle se strong fitting.</p></div>
+          <span class="price-tag">₹850 – ₹950</span>
         </div>
-        <div class="price">Condition ke Hisab Se</div>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="icon-badge">🏏</span>
-          <h3>Knocking, Oiling & Grip</h3>
-          <p>Bat ko match ke liye taiyar karna — linseed oiling, knocking aur nayi grip.</p>
+        <div class="card" data-cat="repair">
+          <div><span class="icon">⚖️</span><h3>Weight Reduced</h3><p>Heavy bat ko balanced swing aur faster bat-speed ke liye carefully weight tuning.</p></div>
+          <span class="price-tag">Custom Balance</span>
         </div>
-        <div class="price">Affordable Rates</div>
-      </div>
 
-      <div class="card sale-card">
-        <div>
-          <span class="icon-badge">🔥</span>
-          <h3>Refurbished Bat Sale</h3>
-          <p>Well-repaired aur polished cricket bats kam budget mein khelne ke liye.</p>
+        <div class="card" data-cat="refurb">
+          <div><span class="icon">✨</span><h3>Half Refurbishment</h3><p>Targeted repair, sanding, oiling aur grip/binding refresh budget mein.</p></div>
+          <span class="price-tag">Budget Makeover</span>
         </div>
-        <div class="price">Available on Request</div>
+
+        <div class="card" data-cat="refurb">
+          <div><span class="icon">👑</span><h3>Full Refurbishment</h3><p>Crack fix, sanding, oiling, fresh sticker aur grip ke saath complete restoration.</p></div>
+          <span class="price-tag">₹1,200 – ₹1,800*</span>
+        </div>
+
+        <div class="card sale" data-cat="sale">
+          <div><span class="icon">🪵</span><h3>Handle Sale</h3><p>Repair workshops aur players ke liye quality cane bat handles sale mein.</p></div>
+          <span class="price-tag">Call for Rate</span>
+        </div>
+
+        <div class="card sale" data-cat="sale">
+          <div><span class="icon">🏷️</span><h3>Sticker Sale</h3><p>Glossy/matte sporty bat stickers — MRF, SG, SS, Wonder aur custom styles.</p></div>
+          <span class="price-tag">₹450 – ₹600</span>
+        </div>
+
+        <div class="card" data-cat="repair">
+          <div><span class="icon">🛡️</span><h3>Toe Guard &amp; Edge Fix</h3><p>Ground moisture, yorker impact aur edge chip repair with strong adhesive.</p></div>
+          <span class="price-tag">Condition Based</span>
+        </div>
+
+        <div class="card sale" data-cat="sale">
+          <div><span class="icon">🔥</span><h3>Pre-Owned / Refurbished Bats</h3><p>Tested aur ready-to-play bats kam budget mein net ya match practice ke liye.</p></div>
+          <span class="price-tag">On Request</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Har Sunday Customer & Bat Tracker -->
-    <h2 class="section-title">📅 Har Sunday Customer & Bat Record (Photo + Details)</h2>
-    <div class="sunday-box">
-      <h3>Naya Sunday Bat Entry Add Karein</h3>
-      <p>Har Sunday Ara Junction ya Patna Junction (ya workshop) par jo bat aaye, uski photo, customer ka naam, bat number, price aur phone number yahan add karke update karte rahein.</p>
-
-      <div class="form-grid">
-        <input type="text" id="custName" placeholder="Customer ka Naam *" />
-        <input type="text" id="batNumber" placeholder="Bat Number / ID (e.g. BAT-01) *" />
-        <input type="text" id="batPrice" placeholder="Bat Price (e.g. ₹900) *" />
-        <input type="tel" id="custPhone" placeholder="Customer Phone Number *" />
-        <select id="sundayPoint">
-          <option value="Ara Junction (Sunday)">Ara Junction (Sunday)</option>
-          <option value="Patna Junction (Sunday)">Patna Junction (Sunday)</option>
-          <option value="Main Workshop">Main Workshop</option>
-        </select>
-        <input type="file" id="entryPhoto" accept="image/*" />
+    <section id="process" class="two-col">
+      <div class="panel">
+        <h3>Kaise Kaam Hota Hai (3 Steps)</h3>
+        <ul class="step-list">
+          <li><strong>1. Photo &amp; Detail:</strong> Bat ke front, back, handle aur damage ki photo WhatsApp (7707036249) par bhejein.</li>
+          <li><strong>2. Estimate &amp; Slot:</strong> Repair/refurbish option aur Sunday pickup slot confirm karein.</li>
+          <li><strong>3. Delivery:</strong> Workshop se ya Sunday junction point se bat le jayein.</li>
+        </ul>
       </div>
 
-      <div class="toolbar-row">
-        <button class="btn" onclick="addSundayEntry()">+ Save Sunday Entry</button>
-        <button class="btn btn-call btn-sm" onclick="exportEntries()">📥 Backup Save Karein (JSON)</button>
-        <button class="btn btn-dark btn-sm" onclick="document.getElementById('importFile').click()">📤 Backup Load Karein</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importEntries(event)" />
-      </div>
-    </div>
-
-    <div class="filter-bar">
-      <input type="text" id="searchEntry" placeholder="Naam, Bat Number ya Phone se search karein..." oninput="renderEntries()" />
-      <select id="filterPoint" onchange="renderEntries()">
-        <option value="ALL">Sabhi Jagah</option>
-        <option value="Ara Junction (Sunday)">Ara Junction (Sunday)</option>
-        <option value="Patna Junction (Sunday)">Patna Junction (Sunday)</option>
-        <option value="Main Workshop">Main Workshop</option>
-      </select>
-    </div>
-
-    <div class="entries-grid" id="entriesList"></div>
-
-    <h2 class="section-title">📍 Workshop & Sunday Pickup / Delivery Points</h2>
-    <div class="loc-grid">
-      <div class="loc-card">
-        <span class="badge">MAIN WORKSHOP</span>
-        <h3>MRG Bat Repair Workshop</h3>
-        <p><strong>Kaam:</strong> Yahin par bat ka complete repair hota hai.</p>
-        <p><strong>Phone / WhatsApp:</strong> +91 7707036249</p>
-        <a class="btn btn-map" href="https://maps.app.goo.gl/2QDHGXZwvnkazzWv5" target="_blank">
-          Main Workshop Map
+      <div class="panel">
+        <h3>Bat Care Pro Tip</h3>
+        <p>
+          Naye ya repaired bat ko direct hard balls se khelne se pehle light knocking aur proper oiling zaroor karein.
+          Paani ya geeli zameen par bat chhodne se weight badh sakta hai aur willow weak ho sakti hai.
+        </p>
+        <a class="btn btn-gold" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20bat%20ki%20photo%20bhej%20kar%20estimate%20lena%20hai." target="_blank">
+          Estimate Ke Liye Message Karein
         </a>
       </div>
+    </section>
 
-      <div class="loc-card sunday">
-        <span class="badge sunday-badge">EVERY SUNDAY</span>
-        <h3>Ara Junction</h3>
-        <p><strong>Suvidha:</strong> Har Sunday bat receive aur deliver karne ki suvidha.</p>
-        <p><strong>Booking:</strong> Pehle WhatsApp/Call par slot confirm karein.</p>
-        <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20Sunday%20ko%20Ara%20Junction%20par%20bat%20pickup%2Fdelivery%20ke%20liye%20booking%20karni%20hai." target="_blank">
-          Ara Sunday Booking
-        </a>
+    <section id="locations">
+      <div class="section-head">
+        <div>
+          <h2>Workshop &amp; Sunday Junction Points</h2>
+          <p>Direct workshop ya har Sunday station pickup/delivery</p>
+        </div>
       </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Main Workshop</h3>
+          <p>Complete bat repair, weight reduction, knocking aur handle/sticker selection yahin hota hai.</p>
+          <p><strong>Phone / WhatsApp:</strong> +91 7707036249</p>
+          <a class="btn btn-gold" href="https://maps.app.goo.gl/2QDHGXZwvnkazzWv5" target="_blank">Open Google Map</a>
+        </div>
 
-      <div class="loc-card sunday">
-        <span class="badge sunday-badge">EVERY SUNDAY</span>
-        <h3>Patna Junction</h3>
-        <p><strong>Suvidha:</strong> Har Sunday bat receive aur deliver karne ki suvidha.</p>
-        <p><strong>Booking:</strong> Pehle WhatsApp/Call par slot confirm karein.</p>
-        <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20Sunday%20ko%20Patna%20Junction%20par%20bat%20pickup%2Fdelivery%20ke%20liye%20booking%20karni%20hai." target="_blank">
-          Patna Sunday Booking
-        </a>
+        <div class="panel">
+          <h3>Every Sunday: Ara &amp; Patna Junction</h3>
+          <p>Har Sunday <strong>Ara Junction</strong> aur <strong>Patna Junction</strong> par bat receive aur deliver ki suvidha uplabdh hai.</p>
+          <div class="btn-row" style="justify-content:flex-start;">
+            <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20Sunday%20Ara%20Junction%20bat%20pickup%2Fdelivery%20booking." target="_blank">Ara Booking</a>
+            <a class="btn btn-blue" href="https://wa.me/917707036249?text=Namaste%2C%20Sunday%20Patna%20Junction%20bat%20pickup%2Fdelivery%20booking." target="_blank">Patna Booking</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head"><h2>Frequently Asked Questions</h2></div>
+      <details>
+        <summary>Kya aapke yahan sirf handle ya sticker bhi milta hai?</summary>
+        <p>Haan, handle sale aur sticker sale (₹450–₹600) dono uplabdh hain. Exact availability ke liye 7707036249 par WhatsApp karein.</p>
+      </details>
+      <details>
+        <summary>Full Refurbishment aur Half Refurbishment mein kya fark hai?</summary>
+        <p>Half refurbishment mein zaroori repair aur basic polish/refresh hota hai; Full refurbishment mein deep crack fix, finish restoration, sticker aur grip tak ka complete kaam hota hai.</p>
+      </details>
+      <details>
+        <summary>Sunday Ara ya Patna Junction par bat kaise dein?</summary>
+        <p>Sunday se pehle WhatsApp par bat ki photo aur naam bhej kar slot confirm karein.</p>
+      </details>
+    </section>
+  </main>
 
   <footer>
-    © 2026 MRG Bat Repair Workshop. All rights reserved.
+    © 2026 MRG Bat Repair Workshop • Contact: 7707036249
   </footer>
 
-  <!-- AI Assistant -->
-  <button class="chat-toggle" onclick="toggleChat()">🏏 AI Bat Assistant</button>
+  <!-- AI Bat Assistant -->
+  <button class="ai-fab" onclick="toggleAI()">🤖 AI Bat Assistant</button>
 
-  <div class="chat-box" id="chatBox">
-    <div class="chat-header">
+  <div class="ai-drawer" id="aiDrawer">
+    <div class="ai-head">
       <div>
-        MRG Bat AI Assistant
-        <span>● Online | Repair, Handle & Sticker Guide</span>
+        <strong>MRG AI Bat Advisor</strong>
+        <span>Instant Estimate • Care Tips • Booking</span>
       </div>
-      <button class="close-btn" onclick="toggleChat()">✕</button>
+      <button class="ai-close" onclick="toggleAI()">✕</button>
     </div>
 
-    <div class="chat-messages" id="chatMessages">
-      <div class="msg bot-msg">
-        Namaste! Main <strong>MRG Bat Repair Workshop</strong> ka AI Assistant hoon. 🏏<br><br>
-        Aap mujhse <strong>Binding, Handle Sale, Sticker Sale, Handle Replacement, Full Refurbishment</strong> ya <strong>Sunday Ara / Patna Pickup</strong> ke baare mein puchh sakte hain!
+    <div class="ai-body" id="aiMessages">
+      <div class="bubble bot">
+        Namaste Rana Ji's customer! 🏏 Mujhse <strong>knocking, oiling, taping, binding, weight reduce, full/half refurb, handle/sticker sale</strong> ya <strong>Sunday Ara/Patna</strong> ke baare mein puchhein.
       </div>
-    </div>
-
-    <div class="quick-chips">
-      <button class="chip" onclick="sendQuick('Binding price kya hai?')">Binding</button>
-      <button class="chip" onclick="sendQuick('Handle sale ke baare mein batao')">Handle Sale</button>
-      <button class="chip" onclick="sendQuick('Sticker sale price kya hai?')">Sticker Sale</button>
-      <button class="chip" onclick="sendQuick('Handle replacement price')">Handle Replace</button>
-      <button class="chip" onclick="sendQuick('Sunday Ara aur Patna pickup kaise hoga?')">Ara / Patna</button>
-    </div>
-
-    <div class="chat-input-area">
-      <input type="text" id="userInput" placeholder="Apna sawal likhein..." onkeypress="if(event.key==='Enter') sendMessage()" />
-      <button onclick="sendMessage()">Send</button>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'mrg_sunday_bat_records_v1';
-
-    function getEntries() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveEntries(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function addSundayEntry() {
-      const name = document.getElementById('custName').value.trim();
-      const batNo = document.getElementById('batNumber').value.trim();
-      const price = document.getElementById('batPrice').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const point = document.getElementById('sundayPoint').value;
-      const photoFile = document.getElementById('entryPhoto').files[0];
-
-      if (!name || !batNo || !price || !phone) {
-        alert("Customer ka naam, Bat Number, Price aur Phone Number zaroor bharein!");
-        return;
-      }
-
-      const createRecord = (photoData) => {
-        const list = getEntries();
-        list.unshift({
-          id: Date.now(),
-          name,
-          batNo,
-          price,
-          phone,
-          point,
-          photo: photoData || '',
-          date: new Date().toLocaleDateString('hi-IN')
-        });
-        saveEntries(list);
-        renderEntries();
-
-        document.getElementById('custName').value = '';
-        document.getElementById('batNumber').value = '';
-        document.getElementById('batPrice').value = '';
-        document.getElementById('custPhone').value = '';
-        document.getElementById('entryPhoto').value = '';
-      };
-
-      if (photoFile) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          createRecord(e.target.result);
-        };
-        reader.readAsDataURL(photoFile);
-      } else {
-        createRecord('');
-      }
-    }
-
-    function deleteEntry(id) {
-      if (!confirm("Kya aap is entry ko hatana chahte hain?")) return;
-      const list = getEntries().filter(item => item.id !== id);
-      saveEntries(list);
-      renderEntries();
-    }
-
-    function renderEntries() {
-   
+    </div
